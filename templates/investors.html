@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Investor Deck{% endblock %}
+
+{% block content %}
+<div class="page-title-sec">
+    <div>
+        <h1>💸 Nexus Investor Connect</h1>
+        <p>Pitch your anti-gravity startups directly to top-tier aerospace venture capitalists.</p>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px;">
+    
+    <div>
+        <h2 style="font-size: 16px; color: #fff; margin-bottom: 20px; font-weight: 600; text-transform: uppercase;">Active Venture Firms</h2>
+        <div style="display: flex; flex-direction: column; gap: 15px;">
+            {% for investor in investors %}
+            <div class="glass-deck-card" style="display: flex; gap: 20px; align-items: center; cursor: pointer;" onclick="document.getElementById('target_investor').value='{{ investor['id'] }}'; document.getElementById('investor_name').innerText='{{ investor['name'] }}';">
+                
+                <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-purple), var(--primary-cyan)); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; color: #fff;">
+                    {{ investor['name'][0] }}
+                </div>
+                
+                <div style="flex: 1;">
+                    <h3 style="font-size: 18px; color: #fff; margin-bottom: 4px;">{{ investor['name'] }}</h3>
+                    <div style="font-size: 12px; color: var(--primary-cyan); font-weight: 500; margin-bottom: 8px;">{{ investor['firm'] }}</div>
+                    <div style="font-size: 11px; color: rgba(255,255,255,0.6);"><strong>Focus:</strong> {{ investor['focus'] }}</div>
+                </div>
+                
+                <div style="text-align: right; font-size: 12px;">
+                    <div style="color: #fff; margin-bottom: 4px;">{{ investor['stage'] }}</div>
+                    <div style="color: rgba(255,255,255,0.5);">{{ investor['min_funding'] }}</div>
+                </div>
+                
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <div>
+        <div class="glass-deck-card highlight" style="position: sticky; top: 20px;">
+            <h2 style="font-size: 16px; color: #fff; margin-bottom: 10px;">Transmit Pitch Deck</h2>
+            <p style="font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 20px;">Select a firm from the directory to target your proposal.</p>
+            
+            <form method="POST" action="{{ url_for('investors') }}">
+                <input type="hidden" id="target_investor" name="investor_id" value="">
+                
+                <div style="margin-bottom: 15px; padding: 10px; background: rgba(0,0,0,0.3); border-radius: 6px; font-size: 12px; color: var(--primary-cyan); border: 1px solid rgba(0,242,254,0.2);">
+                    <strong>Targeting:</strong> <span id="investor_name">Select a firm...</span>
+                </div>
+                
+                <div class="cyber-input-group" style="margin-bottom: 20px;">
+                    <label for="pitch_deck">PITCH DECK SUMMARY (TEXT OR LINK)</label>
+                    <textarea id="pitch_deck" name="pitch_deck" class="cyber-textarea" style="height: 150px;" placeholder="Paste your generated AI Startup Idea or a link to your slides..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn-cyber btn-cyber-primary" style="width: 100%;">🚀 TRANSMIT SECURE PITCH</button>
+            </form>
+        </div>
+    </div>
+    
+</div>
+{% endblock %}

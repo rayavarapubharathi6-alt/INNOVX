@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Ecosystem Hub{% endblock %}
+
+{% block content %}
+<div class="hero-epicenter">
+    
+    <!-- CSS-Animated Electro-Magnetic Levitating Core Chamber -->
+    <div class="anti-gravity-core-chamber">
+        <div class="chamber-ring-pulsar"></div>
+        <div class="chamber-ring-pulsar inner"></div>
+        <div class="gravity-floating-orb"></div>
+    </div>
+    
+    <h1>AntiGravity Nexus</h1>
+    <p>AI-Powered Collaboration & Startup Innovation Ecosystem for Future Transportation, Space Mobility, and Advanced Magnetic Levitation Technologies.</p>
+    
+    <div style="margin-bottom: 50px;">
+        {% if session.get('user_id') %}
+            <a href="{{ url_for('dashboard') }}" class="btn-cyber btn-cyber-primary">
+                🛸 Enter Command Deck
+            </a>
+        {% else %}
+            <a href="{{ url_for('register') }}" class="btn-cyber btn-cyber-primary" style="margin-right: 15px;">
+                🚀 Join the Nexus
+            </a>
+            <a href="{{ url_for('login') }}" class="btn-cyber btn-cyber-secondary">
+                🔑 Sign In
+            </a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Dynamic Platform Highlight Cards Grid -->
+<div class="metric-row-deck">
+    <div class="metric-node-card">
+        <div class="metric-node-value">150+</div>
+        <div class="metric-node-label">Quantum G-Force</div>
+    </div>
+    <div class="metric-node-card">
+        <div class="metric-node-value">4.8k</div>
+        <div class="metric-node-label">Stabilizer Updates</div>
+    </div>
+    <div class="metric-node-card">
+        <div class="metric-node-value">92%</div>
+        <div class="metric-node-label">AI Match Accuracy</div>
+    </div>
+    <div class="metric-node-card">
+        <div class="metric-node-value">3.2s</div>
+        <div class="metric-node-label">Orbit Loop Delay</div>
+    </div>
+</div>
+
+<div class="glass-deck-card highlight">
+    <h2>🌌 The Futuristic Transportation Frontier</h2>
+    <p style="font-size: 15px; color: rgba(255, 255, 255, 0.8); line-height: 1.7; margin-bottom: 20px;">
+        Our platform bridges the gap between ambitious aerospace students, theoretical quantum researchers, and advanced startup incubators working on next-generation levitation fields, zero-friction cargo sorting, warp metrics, and magnetic transport rails. Connect with collaborators, test levitation coefficients, and generate AI business cases within a single secure command center.
+    </p>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 30px;">
+        <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 20px; border-radius: 12px;">
+            <h4 style="color: var(--primary-cyan); margin-bottom: 8px; font-family: var(--font-head);">🧬 AI Team matching</h4>
+            <p style="font-size: 12px; color: rgba(255,255,255,0.5);">Matches hardware builders with code theorizers using specialized complimentary skills analysis in Python.</p>
+        </div>
+        <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 20px; border-radius: 12px;">
+            <h4 style="color: var(--primary-purple); margin-bottom: 8px; font-family: var(--font-head);">💡 Startup Pitching</h4>
+            <p style="font-size: 12px; color: rgba(255,255,255,0.5);">Utilize the AI Business Architect to instantly output a full corporate deck blueprint for aerospace operations.</p>
+        </div>
+        <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 20px; border-radius: 12px;">
+            <h4 style="color: var(--status-stable); margin-bottom: 8px; font-family: var(--font-head);">⚡ Simulation Sandbox</h4>
+            <p style="font-size: 12px; color: rgba(255,255,255,0.5);">Run magnetic thrust equations inside our pure server-side simulator and trace live glowing stabilization lines.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

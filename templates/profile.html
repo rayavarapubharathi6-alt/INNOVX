@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}Profile Showcase{% endblock %}
+
+{% block content %}
+<div class="page-title-sec">
+    <div>
+        <h1>Innovator Profile Showcase</h1>
+        <p>Manage your quantum coordinates and verify compatibility coefficients.</p>
+    </div>
+</div>
+
+<div class="profile-deck-layout">
+    
+    <!-- Left Section: Profile Form & AI Teammates -->
+    <div class="profile-left-col">
+        
+        <!-- Editable Parameters -->
+        <div class="glass-deck-card">
+            <h2>👤 Coordinate Configuration</h2>
+            <form method="POST" action="{{ url_for('profile') }}">
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="cyber-input-group">
+                        <label for="name">COGNITIVE FULL NAME</label>
+                        <input type="text" id="name" name="name" class="cyber-input" value="{{ current_user['name'] }}" required>
+                    </div>
+                    
+                    <div class="cyber-input-group">
+                        <label for="role">PRIMARY ECOSYSTEM ROLE</label>
+                        <select id="role" name="role" class="cyber-select">
+                            <option value="Student Innovator" {% if current_user['role'] == 'Student Innovator' %}selected{% endif %}>Student Innovator</option>
+                            <option value="Quantum Theorist" {% if current_user['role'] == 'Quantum Theorist' %}selected{% endif %}>Quantum Theorist</option>
+                            <option value="Aerospace Engineer" {% if current_user['role'] == 'Aerospace Engineer' %}selected{% endif %}>Aerospace Engineer</option>
+                            <option value="AI Systems Coder" {% if current_user['role'] == 'AI Systems Coder' %}selected{% endif %}>AI Systems Coder</option>
+                            <option value="Faculty Mentor" {% if current_user['role'] == 'Faculty Mentor' %}selected{% endif %}>Faculty Mentor</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="cyber-input-group">
+                    <label for="university">ACADEMIC INSTITUTION / FIRM</label>
+                    <input type="text" id="university" name="university" class="cyber-input" value="{{ current_user['university'] }}" required>
+                </div>
+                
+                <div class="cyber-input-group">
+                    <label for="skills">TECHNICAL COMPETENCIES (COMMA SEPARATED)</label>
+                    <input type="text" id="skills" name="skills" class="cyber-input" value="{{ current_user['skills'] or '' }}" placeholder="e.g., CAD, Python, Magnetism">
+                </div>
+                
+                <div class="cyber-input-group">
+                    <label for="interests">RESEARCH DOMAIN INTERESTS (COMMA SEPARATED)</label>
+                    <input type="text" id="interests" name="interests" class="cyber-input" value="{{ current_user['interests'] or '' }}" placeholder="e.g., Levitation, Warp propulsion">
+                </div>
+                
+                <div class="cyber-input-group" style="margin-bottom: 25px;">
+                    <label for="bio">BIOSPHERE EXPERIMENT LOG (BIO STATEMENT)</label>
+                    <textarea id="bio" name="bio" class="cyber-textarea" placeholder="Describe your studies...">{{ current_user['bio'] or '' }}</textarea>
+                </div>
+                
+                <button type="submit" class="btn-cyber btn-cyber-primary" style="width: 100%;">
+                    💾 COMMUNE & SAVE COORDINATES
+                </button>
+                
+            </form>
+        </div>
+        
+        <!-- AI Teammate Suggestion Cards -->
+        <div class="glass-deck-card highlight">
+            <h2>🧬 AI-Suggested Complementary Teammates</h2>
+            <p style="font-size:12px; color:rgba(255,255,255,0.4); margin-bottom: 15px;">Python algorithms matched you with these profiles based on complementary skills and Jaccard interest scores.</p>
+            
+            <div class="teammate-matches-grid">
+                {% for teammate in teammates %}
+                <div class="teammate-row-card">
+                    <div style="flex: 1;">
+                        <h4 style="color:#fff; font-size:14px; font-weight:600;">👨‍🚀 {{ teammate['name'] }}</h4>
+                        <span style="font-size:10px; color:var(--primary-cyan); text-transform:uppercase; font-weight:500;">{{ teammate['role'] }}</span>
+                        <div style="font-size:11px; color:rgba(255,255,255,0.5); margin-top: 5px;">Skills: {{ teammate['skills'] }}</div>
+                        <div style="font-size:11px; color:rgba(255,255,255,0.4); margin-top: 2px;">Interests: {{ teammate['interests'] }}</div>
+                        <a href="mailto:{{ teammate['email'] }}" style="font-size:11px; color:var(--primary-purple); text-decoration:none; display:inline-block; margin-top: 8px; font-weight:500;">✉️ Open Communication Channel</a>
+                    </div>
+                    <div class="match-percentage-badge">
+                        <div class="match-pct-value">{{ teammate['match_percent'] }}%</div>
+                        <div class="match-pct-lbl">COMPATIBLE</div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+    
+    <!-- Right Section: AI Profile Analyzer -->
+    <div class="profile-right-col">
+        
+        <div class="glass-deck-card highlight">
+            <h2>🔬 Smart Resume & Profile Bio Analyzer</h2>
+            <p style="font-size: 12px; color:rgba(255,255,255,0.4); margin-bottom: 25px;">Natural language scanner verifying profile keyword density and industry viability coefficient.</p>
+            
+            <div class="bio-score-meter-box">
+                <div class="gauge-cylinder">
+                    <div class="gauge-cylinder-value">{{ bio_score }}</div>
+                </div>
+                
+                <h3 style="font-size:14px; font-weight:600; color:#fff;">Ecosystem Completeness Rating</h3>
+                
+                <!-- Dynamic progress track -->
+                <div class="bio-progressbar-track">
+                    <div class="bio-progressbar-fill" style="width: {{ bio_score }}%;"></div>
+                </div>
+                
+                <!-- Keyword Cloud indicators -->
+                <div style="margin-top: 30px; text-align: left;">
+                    <h4 style="font-size: 11px; color:rgba(255,255,255,0.5); text-transform:uppercase; margin-bottom:10px;">Scanned Space Technology Keywords</h4>
+                    <div class="bio-keyword-cloud">
+                        {% for kw in found_keywords %}
+                            <span class="keyword-tag-pill found">✓ {{ kw }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <!-- AI dynamic recommendations output -->
+                <div style="margin-top: 30px; text-align: left; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.03);">
+                    <h4 style="font-size: 11px; color:var(--primary-cyan); font-weight:600; margin-bottom: 8px;">ENGINEERING RECOMMENDATIONS</h4>
+                    <ul style="list-style: none; display:flex; flex-direction:column; gap: 8px;">
+                        {% for adv in advice %}
+                            <li style="font-size:12px; color:rgba(255,255,255,0.7); display:flex; gap:6px;">
+                                <span style="color:var(--primary-cyan);">▸</span> {{ adv }}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+</div>
+{% endblock %}

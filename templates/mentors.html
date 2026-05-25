@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Mentors Matching Deck{% endblock %}
+
+{% block content %}
+<div class="page-title-sec">
+    <div>
+        <h1>Ecosystem Mentor Matching Portal</h1>
+        <p>Browse verified industry advisors and schedule secure research consultations.</p>
+    </div>
+</div>
+
+<div class="ideas-board-flex">
+    
+    <!-- Left Column: Mentors list -->
+    <div class="ideas-left-col">
+        <div class="glass-deck-card">
+            <h2>🎓 Verified Advisory Faculty</h2>
+            <p style="font-size:12px; color:rgba(255,255,255,0.4); margin-bottom: 25px;">Connect with physicists, cryogenics engineers, and veteran aerospace founders to critique your models.</p>
+            
+            <div class="mentors-deck-grid">
+                {% for mentor in mentors %}
+                <div class="glass-deck-card mentor-profile-card" style="background: rgba(255,255,255,0.01); border-color: rgba(255,255,255,0.03); margin-bottom: 0;">
+                    
+                    <!-- Glowing initials avatar visual -->
+                    <div class="mentor-avatar-glow">
+                        {{ mentor['name'].split(' ')[1][0] if len(mentor['name'].split(' ')) > 1 else mentor['name'][0] }}
+                    </div>
+                    
+                    <h3>{{ mentor['name'] }}</h3>
+                    <span class="mentor-expertise-tag">{{ mentor['expertise'] }}</span>
+                    <p class="mentor-card-bio">{{ mentor['bio'] }}</p>
+                    
+                    <button class="btn-cyber btn-cyber-secondary" style="width: 100%; font-size:11px; padding:8px;" onclick="document.getElementById('mentor_name').value='{{ mentor['name'] }}'; document.getElementById('scheduler-card').scrollIntoView({behavior:'smooth'});">
+                        📅 SELECT FOR ALIGNMENT
+                    </button>
+                    
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Booking form -->
+    <div class="ideas-right-col" id="scheduler-card">
+        <div class="glass-deck-card highlight">
+            <h2>📅 Schedule Alignment Consultation</h2>
+            <p style="font-size:12px; color:rgba(255,255,255,0.4); margin-bottom: 20px;">Book a 30-minute private telemetry checkup. System matches coordinates dynamically.</p>
+            
+            <form method="POST" action="{{ url_for('mentors') }}">
+                
+                <div class="cyber-input-group">
+                    <label for="mentor_name">SELECTED ECOSYSTEM ADVISOR</label>
+                    <select id="mentor_name" name="mentor_name" class="cyber-select">
+                        {% for mentor in mentors %}
+                            <option value="{{ mentor['name'] }}">{{ mentor['name'] }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                    <div class="cyber-input-group">
+                        <label for="date">DATE COORDINATES</label>
+                        <input type="date" id="date" name="date" class="cyber-input" required>
+                    </div>
+                    
+                    <div class="cyber-input-group">
+                        <label for="time">TIME COORDINATES</label>
+                        <input type="time" id="time" name="time" class="cyber-input" required>
+                    </div>
+                </div>
+                
+                <div class="cyber-input-group" style="margin-bottom: 25px;">
+                    <label for="reason">SESSION BRIEF / RESEARCH ROADBLOCK</label>
+                    <textarea id="reason" name="reason" class="cyber-textarea" placeholder="Outline specific mechanical questions, magnet failures, or structural payload constraints to review..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn-cyber btn-cyber-primary" style="width: 100%;">
+                    🛰️ REQUEST QUANTUM SESSION
+                </button>
+                
+            </form>
+        </div>
+    </div>
+    
+</div>
+{% endblock %}

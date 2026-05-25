@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Discussion Forum{% endblock %}
+
+{% block content %}
+<div class="page-title-sec">
+    <div>
+        <h1>Ecosystem Innovation Forum</h1>
+        <p>Brainstorm anti-gravity mechanics and space flight coordinates with the Nexus community.</p>
+    </div>
+</div>
+
+<!-- Category Filters strip -->
+<div class="forum-filters-strip">
+    <a href="{{ url_for('forum', category='All') }}" class="forum-filter-node {% if active_category == 'All' %}active{% endif %}">🪐 All Categories</a>
+    <a href="{{ url_for('forum', category='Levitation Tech') }}" class="forum-filter-node {% if active_category == 'Levitation Tech' %}active{% endif %}">⚡ Levitation Tech</a>
+    <a href="{{ url_for('forum', category='Aerospace Designs') }}" class="forum-filter-node {% if active_category == 'Aerospace Designs' %}active{% endif %}">🚀 Aerospace Designs</a>
+    <a href="{{ url_for('forum', category='Warp Propulsion') }}" class="forum-filter-node {% if active_category == 'Warp Propulsion' %}active{% endif %}">🌀 Warp Propulsion</a>
+    <a href="{{ url_for('forum', category='Structural Alloys') }}" class="forum-filter-node {% if active_category == 'Structural Alloys' %}active{% endif %}">💎 Structural Alloys</a>
+</div>
+
+<div class="ideas-board-flex">
+    
+    <!-- Left: Threads lists -->
+    <div class="ideas-left-col">
+        <div class="glass-deck-card">
+            <h2>💬 Active Discussions</h2>
+            <div class="threads-card-deck" style="margin-top: 20px;">
+                {% for thread in threads %}
+                <a href="{{ url_for('thread_detail', thread_id=thread['id']) }}" class="thread-row-node">
+                    <div class="thread-core-data">
+                        <span class="thread-badge-category">{{ thread['category'] }}</span>
+                        <h3 style="margin-top:5px;">{{ thread['title'] }}</h3>
+                        <div class="thread-meta-data">
+                            <span>👨‍🚀 Opened by: <strong>{{ thread['author_name'] }}</strong></span>
+                            <span>⏱️ {{ thread['created_at'].split(' ')[0] }}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="thread-counters">
+                        <span>▲ {{ thread['likes'] }} Likes</span>
+                        <span>💬 {{ thread['replies_count'] }} Comments</span>
+                    </div>
+                </a>
+                {% else %}
+                <p style="font-size:13px; color:rgba(255,255,255,0.4); text-align:center;">No threads found in this coordinate sector. Launch a discussion!</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Right: Create Thread form -->
+    <div class="ideas-right-col">
+        <div class="glass-deck-card highlight">
+            <h2>📝 Initiate Discussion Thread</h2>
+            <form method="POST" action="{{ url_for('forum') }}">
+                
+                <div class="cyber-input-group">
+                    <label for="title">DISCUSSION TITLE</label>
+                    <input type="text" id="title" name="title" class="cyber-input" placeholder="e.g., Stability thresholds of Alcubierre metrics..." required>
+                </div>
+                
+                <div class="cyber-input-group">
+                    <label for="category">FORUM TOPIC CATEGORY</label>
+                    <select id="category" name="category" class="cyber-select">
+                        <option value="Levitation Tech">Levitation Tech</option>
+                        <option value="Aerospace Designs">Aerospace Designs</option>
+                        <option value="Warp Propulsion">Warp Propulsion</option>
+                        <option value="Structural Alloys">Structural Alloys</option>
+                    </select>
+                </div>
+                
+                <div class="cyber-input-group" style="margin-bottom: 25px;">
+                    <label for="content">DISCUSSION TOPIC BRIEF</label>
+                    <textarea id="content" name="content" class="cyber-textarea" placeholder="Formulate your questions, report experimental reactor settings, or outline aerospace constraints..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn-cyber btn-cyber-primary" style="width: 100%;">
+                    💬 BROADCAST TO FORUM DECK
+                </button>
+                
+            </form>
+        </div>
+    </div>
+    
+</div>
+{% endblock %}

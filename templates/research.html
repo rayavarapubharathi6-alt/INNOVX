@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Research Hub{% endblock %}
+
+{% block content %}
+<div class="page-title-sec">
+    <div>
+        <h1>Anti-Gravity & Space Mobility Research Hub</h1>
+        <p>Browse theoretical breakthroughs and examine AI recommended publications based on your interests.</p>
+    </div>
+</div>
+
+<div class="research-container-flex">
+    
+    <!-- Left Column: Searchable list & upload forms -->
+    <div class="research-left-col">
+        
+        <!-- Upload Research form -->
+        <div class="glass-deck-card">
+            <h2>🔬 Submit Research Abstract to Repository</h2>
+            <p style="font-size:12px; color:rgba(255,255,255,0.4); margin-bottom: 20px;">Transmit your latest space-time formulations, magnetic shielding constants, or superconductor tests.</p>
+            
+            <form method="POST" action="{{ url_for('research') }}">
+                
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px;">
+                    <div class="cyber-input-group">
+                        <label for="title">PUBLICATION TITLE</label>
+                        <input type="text" id="title" name="title" class="cyber-input" placeholder="e.g., Quantized Warp Metric Invariance" required>
+                    </div>
+                    <div class="cyber-input-group">
+                        <label for="author">AUTHORS (COMMA SEPARATED)</label>
+                        <input type="text" id="author" name="author" class="cyber-input" placeholder="e.g., A. Sterling, H. Vance" required>
+                    </div>
+                </div>
+                
+                <div class="cyber-input-group">
+                    <label for="tags">TOPIC KEYWORDS (COMMA SEPARATED)</label>
+                    <input type="text" id="tags" name="tags" class="cyber-input" placeholder="e.g., Levitation, Warp Drive, Cryogenics" required>
+                </div>
+                
+                <div class="cyber-input-group" style="margin-bottom: 25px;">
+                    <label for="abstract">ACADEMIC ABSTRACT DETAIL</label>
+                    <textarea id="abstract" name="abstract" class="cyber-textarea" placeholder="Provide mathematical boundary constraints, measured magnetic shielding ratios, or thermodynamic cooling limits..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn-cyber btn-cyber-primary" style="width: 100%;">
+                    📂 PUBLISH RESEARCH TO REPOSITORY
+                </button>
+                
+            </form>
+        </div>
+        
+        <!-- Recommendations and repository list -->
+        <div class="glass-deck-card">
+            <h2>📚 AI-Personalized Research Recommendations</h2>
+            <p style="font-size:12px; color:rgba(255,255,255,0.4); margin-bottom: 20px;">Interest vector overlaps evaluated in Python. High compatibility alerts highlight critical study topics.</p>
+            
+            <div style="margin-top: 25px;">
+                {% for paper in papers %}
+                <div class="research-paper-card">
+                    <div class="paper-title-row">
+                        <h3>📄 {{ paper['title'] }}</h3>
+                        <span class="paper-match-score">✓ AI Match: {{ paper['match_percent'] }}%</span>
+                    </div>
+                    <div class="paper-authors">Authored by: <strong>{{ paper['author'] }}</strong></div>
+                    <p class="paper-abstract">{{ paper['abstract'] }}</p>
+                    
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <div class="paper-tags-bar">
+                            {% for tag in paper['tags'].split(',') %}
+                                <span class="paper-tag-node">{{ tag.strip() }}</span>
+                            {% endfor %}
+                        </div>
+                        <a href="#" class="btn-cyber btn-cyber-secondary" style="font-size: 11px; padding: 6px 12px;" onclick="alert('Accessing secured university database...'); return false;">
+                            📖 Read Full Paper
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Right Column: Simulation Uploads Gallery -->
+    <div class="research-right-col">
+        
+        <div class="glass-deck-card highlight">
+            <h2>⚡ Chamber Simulation Gallery</h2>
+            <p style="font-size:12px; color:rgba(255,255,255,0.4); margin-bottom: 20px;">Telemetry uploads of experimental levitation capsule runs. Select a capsule configuration to run in your local simulator deck.</p>
+            
+            <div style="display:flex; flex-direction:column; gap:15px;">
+                {% for sim in simulations %}
+                <div style="background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.04); border-radius: 8px; padding: 15px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 5px;">
+                        <h4 style="font-size:13px; color:#fff; font-weight:600;">{{ sim['title'] }}</h4>
+                        <span style="font-size: 9px; color:var(--primary-cyan); font-weight:500;">{{ sim['status'] }}</span>
+                    </div>
+                    <div style="font-size:11px; color:rgba(255,255,255,0.5);">Uploader: {{ sim['uploader'] }}</div>
+                    
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:5px; margin-top: 10px; font-size:11px; color:rgba(255,255,255,0.4);">
+                        <div>Mass: {{ sim['mass'] }}</div>
+                        <div>Intensity: {{ sim['intensity'] }}</div>
+                    </div>
+                    
+                    <!-- Direct shortcut launch link -->
+                    <a href="{{ url_for('simulation', mass=sim['mass'].replace('kg',''), intensity=sim['intensity'].replace('T','')) }}" class="btn-cyber btn-cyber-primary" style="width:100%; font-size:10px; padding: 6px; margin-top: 12px; border-radius: 6px;">
+                        ⚡ ENGAGE REACTOR TELEMETRY
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+    </div>
+    
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Project Collaboration Rooms{% endblock %}
+
+{% block content %}
+<div class="page-title-sec">
+    <div>
+        <h1>Ecosystem Project Collaboration Rooms</h1>
+        <p>Establish persistent sandboxes to coordinate specific hackathons, hardware builds, or paper drafts.</p>
+    </div>
+</div>
+
+<div class="ideas-board-flex">
+    
+    <!-- Left Panel: Rooms catalog -->
+    <div class="ideas-left-col">
+        <div class="glass-deck-card">
+            <h2>👥 Active Collaborations</h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr; gap: 15px; margin-top: 20px;">
+                {% for room in rooms %}
+                <div class="glass-deck-card" style="padding: 20px; background: rgba(255,255,255,0.01); border-color: rgba(255,255,255,0.03); margin-bottom: 0;">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 10px;">
+                        <h3 style="font-family:var(--font-head); font-size:18px; color:#fff;">📂 {{ room['name'] }}</h3>
+                        <span style="font-size:11px; color:var(--primary-cyan); font-weight:500;">✓ SECURE SECTOR</span>
+                    </div>
+                    <p style="font-size:13px; color:rgba(255,255,255,0.6); line-height:1.5; margin-bottom: 20px;">{{ room['description'] }}</p>
+                    
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:11px; color:rgba(255,255,255,0.4);">Synchronized: {{ room['created_at'].split(' ')[0] }}</span>
+                        <a href="{{ url_for('collab_room_workspace', room_id=room['id']) }}" class="btn-cyber btn-cyber-primary" style="font-size: 11px; padding: 6px 14px;">
+                            🚪 Enter Workspace Room
+                        </a>
+                    </div>
+                </div>
+                {% else %}
+                <p style="font-size:13px; color:rgba(255,255,255,0.4); text-align:center;">No project rooms established. Build a secure sandbox!</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Panel: Create Room -->
+    <div class="ideas-right-col">
+        <div class="glass-deck-card highlight">
+            <h2>🛠️ Establish Collaboration Room</h2>
+            <p style="font-size: 12px; color:rgba(255,255,255,0.4); margin-bottom: 20px;">Provide coordinates to initialize a private secure directory with a Kanban board and chat logs.</p>
+            
+            <form method="POST" action="{{ url_for('collaborate') }}">
+                
+                <div class="cyber-input-group">
+                    <label for="name">PROJECT ROOM NAME</label>
+                    <input type="text" id="name" name="name" class="cyber-input" placeholder="e.g., Project Levitron" required>
+                </div>
+                
+                <div class="cyber-input-group" style="margin-bottom: 25px;">
+                    <label for="description">ROOM OBJECTIVE & RESEARCH PARAMETERS</label>
+                    <textarea id="description" name="description" class="cyber-textarea" placeholder="Detail the target hackathon parameters, electromagnetic shielding requirements, or cryogenics blueprints..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn-cyber btn-cyber-primary" style="width: 100%;">
+                    🛠️ ESTABLISH ROOM INTERFACE
+                </button>
+                
+            </form>
+        </div>
+    </div>
+    
+</div>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Register Profile{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 30px auto;">
+    
+    <div class="glass-deck-card" style="position: relative;">
+        <div style="text-align: center; margin-bottom: 25px;">
+            <div style="font-size: 40px; margin-bottom: 10px;">🚀</div>
+            <h1 style="font-family: var(--font-head); font-size: 24px; color:#fff; margin-bottom: 5px;">Establish Nexus Frequency</h1>
+            <p style="color: rgba(255,255,255,0.4); font-size:13px;">Create your innovator profile and unlock personalized AI matches.</p>
+        </div>
+        
+        <form method="POST" action="{{ url_for('register') }}">
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="cyber-input-group">
+                    <label for="name">FULL COGNITIVE NAME</label>
+                    <input type="text" id="name" name="name" class="cyber-input" placeholder="e.g., Alice Sterling" required>
+                </div>
+                
+                <div class="cyber-input-group">
+                    <label for="email">NEXUS COMMUNICATIONS EMAIL</label>
+                    <input type="email" id="email" name="email" class="cyber-input" placeholder="e.g., alice@nexus.edu" required>
+                </div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="cyber-input-group">
+                    <label for="password">ACCESS SECURITY CODE (PASSWORD)</label>
+                    <input type="password" id="password" name="password" class="cyber-input" placeholder="••••••••••••" required>
+                </div>
+                
+                <div class="cyber-input-group">
+                    <label for="role">PRIMARY ECOSYSTEM ROLE</label>
+                    <select id="role" name="role" class="cyber-select">
+                        <option value="Student Innovator">Student Innovator</option>
+                        <option value="Quantum Theorist">Quantum Theorist</option>
+                        <option value="Aerospace Engineer">Aerospace Engineer</option>
+                        <option value="AI Systems Coder">AI Systems Coder</option>
+                        <option value="Faculty Mentor">Faculty Mentor</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="cyber-input-group">
+                <label for="university">ACADEMIC INSTITUTION / FIRM</label>
+                <input type="text" id="university" name="university" class="cyber-input" placeholder="e.g., Nexus Institute of Technology" required>
+            </div>
+            
+            <div class="cyber-input-group">
+                <label for="skills">TECHNICAL SKILLS (COMMA SEPARATED)</label>
+                <input type="text" id="skills" name="skills" class="cyber-input" placeholder="e.g., Python, Solidworks, Superconductors, Electromagnetism">
+            </div>
+            
+            <div class="cyber-input-group">
+                <label for="interests">RESEARCH INTERESTS (COMMA SEPARATED)</label>
+                <input type="text" id="interests" name="interests" class="cyber-input" placeholder="e.g., Levitation, Space Mobility, Warp Propulsion">
+            </div>
+            
+            <div class="cyber-input-group" style="margin-bottom: 25px;">
+                <label for="bio">BIOSPHERE PROFILE STATEMENT (BIO)</label>
+                <textarea id="bio" name="bio" class="cyber-textarea" placeholder="Tell the Nexus about your anti-gravity experiments, high-temperature superconductor studies, or startup ambitions..."></textarea>
+            </div>
+            
+            <button type="submit" class="btn-cyber btn-cyber-primary" style="width: 100%; margin-bottom: 15px;">
+                ✨ REGISTER FREQUENCY & LOG IN
+            </button>
+            
+        </form>
+        
+        <div style="text-align: center; margin-top: 15px; font-size: 13px; color: rgba(255, 255, 255, 0.5);">
+            Frequency already active? 
+            <a href="{{ url_for('login') }}" style="color: var(--primary-cyan); text-decoration: none; font-weight: 500;">
+                Sign In
+            </a>
+        </div>
+        
+    </div>
+    
+</div>
+{% endblock %}

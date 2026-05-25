@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Discussion Detail{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 25px;">
+    <a href="{{ url_for('forum') }}" style="color:var(--primary-cyan); text-decoration:none; font-weight:500; font-size: 14px;">
+        ← Back to Forum Deck
+    </a>
+</div>
+
+<!-- Primary Thread Body -->
+<div class="glass-deck-card highlight">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 15px;">
+        <div>
+            <span class="thread-badge-category">{{ thread['category'] }}</span>
+            <h1 style="font-family:var(--font-head); font-size:24px; color:#fff; margin-top:5px;">{{ thread['title'] }}</h1>
+        </div>
+        <div class="upvote-container">
+            <span style="font-size:15px; font-weight:600; color:var(--primary-cyan);">▲ {{ thread['likes'] }}</span>
+            <a href="{{ url_for('like_thread', thread_id=thread['id']) }}" class="upvote-btn">Upvote</a>
+        </div>
+    </div>
+    
+    <div style="font-size:12px; color:rgba(255,255,255,0.4); margin-bottom: 20px;">
+        Opened by: <strong>{{ thread['author_name'] }}</strong> | Coordinate Timestamp: {{ thread['created_at'] }}
+    </div>
+    
+    <p style="font-size:15px; color:rgba(255,255,255,0.9); line-height:1.6; white-space:pre-wrap; background:rgba(0,0,0,0.15); padding:20px; border-radius:8px; border:1px solid rgba(255,255,255,0.03);">{{ thread['content'] }}</p>
+</div>
+
+<!-- Comments Section -->
+<div class="glass-deck-card">
+    <h2>💬 Innovator Dialogue (Comments)</h2>
+    
+    <div class="comments-deck-list">
+        {% for reply in replies %}
+        <div class="comment-node-box">
+            <div class="comment-meta">
+                👨‍🚀 <strong>{{ reply['author_name'] }}</strong> | Timestamp: {{ reply['created_at'] }}
+            </div>
+            <p class="comment-body">{{ reply['content'] }}</p>
+        </div>
+        {% else %}
+        <p style="font-size:13px; color:rgba(255,255,255,0.4); text-align:center;">No dialogue coordinates registered. Inject feedback!</p>
+        {% endfor %}
+    </div>
+    
+    <!-- Add reply comments form -->
+    <div style="margin-top: 40px; padding-top: 25px; border-top:1px solid rgba(255,255,255,0.05);">
+        <h3 style="font-size: 15px; color:#fff; margin-bottom: 15px; font-family:var(--font-head);">💬 Inject Technical Feedback</h3>
+        <form method="POST" action="{{ url_for('thread_detail', thread_id=thread['id']) }}">
+            
+            <div class="cyber-input-group" style="margin-bottom: 20px;">
+                <textarea id="content" name="content" class="cyber-textarea" placeholder="Input scientific reviews, suggest parameter adjustments, or coordinate project links..." required></textarea>
+            </div>
+            
+            <button type="submit" class="btn-cyber btn-cyber-primary">
+                📡 INJECT COMMUNICATOR FEEDBACK
+            </button>
+            
+        </form>
+    </div>
+</div>
+{% endblock %}

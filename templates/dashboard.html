@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard Command Deck{% endblock %}
+
+{% block content %}
+<div class="page-title-sec">
+    <div>
+        <h1>Ecosystem Command Deck</h1>
+        <p>Telemetry sync optimal. Welcome back, Innovator <strong>{{ current_user['name'] }}</strong>.</p>
+    </div>
+    <div style="font-size: 13px; color: var(--primary-cyan); font-family: var(--font-head); background: rgba(0, 242, 254, 0.05); padding: 8px 16px; border: 1px solid rgba(0, 242, 254, 0.2); border-radius: 6px;">
+        🛡️ SYSTEM LEVEL: CLEAR
+    </div>
+</div>
+
+<!-- Dynamic Platform Summary Metric Cards -->
+<div class="metric-row-deck">
+    <div class="metric-node-card">
+        <div class="metric-node-value">{{ stats['total_users'] }}</div>
+        <div class="metric-node-label">Registered Innovators</div>
+    </div>
+    <div class="metric-node-card">
+        <div class="metric-node-value">{{ stats['total_ideas'] }}</div>
+        <div class="metric-node-label">Startup Pitch Decks</div>
+    </div>
+    <div class="metric-node-card">
+        <div class="metric-node-value">{{ stats['total_research'] }}</div>
+        <div class="metric-node-label">Research Publications</div>
+    </div>
+    <div class="metric-node-card">
+        <div class="metric-node-value">{{ stats['total_threads'] }}</div>
+        <div class="metric-node-label">Discussion Threads</div>
+    </div>
+</div>
+
+<div class="dashboard-grid-layout">
+    
+    <!-- Left Panel: Hackathons and Space Challenges -->
+    <div class="left-dash-column">
+        
+        <div class="glass-deck-card">
+            <h2>🏆 Active Space Hackathons & Challenges</h2>
+            <p style="font-size: 13px; color: rgba(255,255,255,0.4); margin-bottom: 20px;">Collaborate with students worldwide to solve gravity stabilization constraints and pitch orbital businesses.</p>
+            
+            <div class="events-deck-grid">
+                {% for hack in hackathons %}
+                <div class="event-row-card">
+                    <div class="event-details">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">
+                            <h3>{{ hack['title'] }}</h3>
+                            <span class="badge-status {{ hack['status'].lower() }}">{{ hack['status'] }}</span>
+                        </div>
+                        <p>{{ hack['description'] }}</p>
+                    </div>
+                    <div class="event-meta-block">
+                        <span class="event-prize">{{ hack['prize_pool'] }}</span>
+                        <div class="event-date">Deadline: {{ hack['date'] }}</div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <!-- Live Orbital Telemetry Feed -->
+        <div class="telemetry-console-card" style="margin-top: 25px;">
+            <div class="telemetry-console-header">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span class="console-status-dot"></span>
+                    <span style="font-size: 13px; font-weight: 600; color: #fff; letter-spacing: 0.5px;">LIVE ECOSYSTEM PROPULSION TELEMETRY</span>
+                </div>
+                <span style="font-size: 11px; color: rgba(255, 255, 255, 0.4);">REFRESH RATE: 120HZ</span>
+            </div>
+            <ul class="telemetry-logs-list">
+                <li class="log-node-item">
+                    <span class="log-timestamp">[01:34:02]</span>
+                    <span class="log-text-content success">✓ Superconductor Nitrogen Cooling operational at 77.2 Kelvin (STABLE lock established).</span>
+                </li>
+                <li class="log-node-item">
+                    <span class="log-timestamp">[01:34:15]</span>
+                    <span class="log-text-content">🛰️ Alcubierre forward metrics scanned: Exotic matter density +0.023 G (symmetrical distribution verified).</span>
+                </li>
+                <li class="log-node-item">
+                    <span class="log-timestamp">[01:34:33]</span>
+                    <span class="log-text-content success">✓ Diamagnetic induction sorting guide locked on dynamic channel B-12.</span>
+                </li>
+                <li class="log-node-item">
+                    <span class="log-timestamp">[01:34:52]</span>
+                    <span class="log-text-content alert">⚠ Minor magnetic flux slip detected at Y-axis superconductor coils (Damping system throttled to 0.85).</span>
+                </li>
+                <li class="log-node-item">
+                    <span class="log-timestamp">[01:35:10]</span>
+                    <span class="log-text-content success">✓ Flux pinning recalibrated. Core levitation altitude returned to 130m equilibrium.</span>
+                </li>
+                <li class="log-node-item">
+                    <span class="log-timestamp">[01:35:25]</span>
+                    <span class="log-text-content">🤖 ATLAS intelligence system scanning local publications for vector optimization recommendations...</span>
+                </li>
+            </ul>
+        </div>
+        
+    </div>
+
+    <!-- Right Panel: Leaderboard and Quick Actions -->
+    <div class="right-dash-column">
+        
+        <!-- Interactive Leaderboard Widget -->
+        <div class="glass-deck-card highlight">
+            <h2>🌟 Innovation Leaderboard</h2>
+            <p style="font-size: 12px; color: rgba(255,255,255,0.4); margin-bottom: 20px;">Top students ranked by ecosystem contribution (upvotes, published papers, and hackathons).</p>
+            
+            <ul class="leader-deck-list">
+                {% for leader in leaderboard %}
+                <li class="leader-deck-row">
+                    <div class="leader-info-block">
+                        <span class="leader-name">{{ leader['name'] }}</span>
+                        <span class="leader-role">{{ leader['role'] }}</span>
+                    </div>
+                    <span class="leader-reputation-badge">{{ leader['reputation'] }} reputation</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        
+        <!-- Platform Action Deck -->
+        <div class="glass-deck-card">
+            <h2>🛸 Reactor Shortcuts</h2>
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
+                <a href="{{ url_for('simulation') }}" class="btn-cyber btn-cyber-primary" style="text-align: left; padding: 12px;">
+                    ⚡ Calibrate Physics Reactor
+                </a>
+                <a href="{{ url_for('ideas') }}" class="btn-cyber btn-cyber-secondary" style="text-align: left; padding: 12px;">
+                    💡 Synthesize Startup Pitch
+                </a>
+                <a href="{{ url_for('profile') }}" class="btn-cyber btn-cyber-secondary" style="text-align: left; padding: 12px;">
+                    👤 Optimize Profile Scorer
+                </a>
+            </div>
+        </div>
+
+    </div>
+    
+</div>
+{% endblock %}

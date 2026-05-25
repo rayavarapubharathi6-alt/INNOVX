@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AntiGravity Nexus{% endblock %} | AI Student Ecosystem</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+
+    <!-- Space Background Starfield Layer -->
+    <div class="starfield-bg"></div>
+
+    <div class="layout-wrapper">
+        
+        <!-- Left Side Navigation Command Deck -->
+        <aside class="sidebar-deck">
+            <div class="brand-section">
+                <div class="brand-logo-orb"></div>
+                <h2>Nexus Portal</h2>
+            </div>
+            
+            <nav>
+                <ul class="nav-deck-list">
+                    <li>
+                        <a href="{{ url_for('home') }}" class="nav-deck-link {% if request.path == '/' %}active{% endif %}">
+                            <span class="nav-icon">🪐</span> Home Portal
+                        </a>
+                    </li>
+                    {% if session.get('user_id') %}
+                    <li>
+                        <a href="{{ url_for('dashboard') }}" class="nav-deck-link {% if request.path == '/dashboard' %}active{% endif %}">
+                            <span class="nav-icon">📊</span> Command Deck
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('profile') }}" class="nav-deck-link {% if request.path == '/profile' %}active{% endif %}">
+                            <span class="nav-icon">👤</span> Profile Showcase
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('ideas') }}" class="nav-deck-link {% if request.path == '/ideas' %}active{% endif %}">
+                            <span class="nav-icon">💡</span> Startup Ideas
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('research') }}" class="nav-deck-link {% if request.path == '/research' %}active{% endif %}">
+                            <span class="nav-icon">🔬</span> Research Hub
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('simulation') }}" class="nav-deck-link {% if request.path == '/simulation' %}active{% endif %}">
+                            <span class="nav-icon">⚡</span> Simulation Lab
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('forum') }}" class="nav-deck-link {% if request.path == '/forum' or '/forum/thread' in request.path %}active{% endif %}">
+                            <span class="nav-icon">💬</span> Forum Board
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('collaborate') }}" class="nav-deck-link {% if request.path == '/collaborate' or '/collaborate/room' in request.path %}active{% endif %}">
+                            <span class="nav-icon">👥</span> Project Rooms
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('teams') }}" class="nav-deck-link {% if request.path == '/teams' %}active{% endif %}">
+                            <span class="nav-icon">🤝</span> Team Finder
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('investors') }}" class="nav-deck-link {% if request.path == '/investors' %}active{% endif %}">
+                            <span class="nav-icon">💸</span> Investor Deck
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('assistant') }}" class="nav-deck-link {% if request.path == '/assistant' %}active{% endif %}">
+                            <span class="nav-icon">🤖</span> AI ATLAS
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('mentors') }}" class="nav-deck-link {% if request.path == '/mentors' %}active{% endif %}">
+                            <span class="nav-icon">🎓</span> Mentors Deck
+                        </a>
+                    </li>
+                    <li style="margin-top: 15px;">
+                        <a href="{{ url_for('logout') }}" class="nav-deck-link" style="color: rgba(255, 51, 102, 0.75);">
+                            <span class="nav-icon">📴</span> Log Out
+                        </a>
+                    </li>
+                    {% else %}
+                    <li>
+                        <a href="{{ url_for('login') }}" class="nav-deck-link {% if request.path == '/login' %}active{% endif %}">
+                            <span class="nav-icon">🔑</span> Sign In
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('register') }}" class="nav-deck-link {% if request.path == '/register' %}active{% endif %}">
+                            <span class="nav-icon">📝</span> Join Nexus
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+            
+            {% if session.get('user_id') %}
+            <!-- Connected user status panel -->
+            <div class="sidebar-profile-node">
+                <span class="profile-node-name">👨‍🚀 {{ session.get('user_name') }}</span>
+                <span class="profile-node-reputation">⚙️ Core: {{ session.get('user_id') * 10 + 35 }} Gs</span>
+            </div>
+            {% endif %}
+        </aside>
+
+        <!-- Right Side Primary Page Workspace -->
+        <main class="content-deck">
+            
+            <!-- Global Neon Notification Banner Section -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <ul class="system-alert-deck">
+                        {% for category, message in messages %}
+                            <li class="alert-message-node {{ category }}">
+                                <span>🚀 {{ message }}</span>
+                                <span style="cursor:pointer; font-weight:bold; font-size:16px;" onclick="this.parentElement.style.display='none';">×</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            {% endwith %}
+            
+            <!-- Page Specific Injections -->
+            {% block content %}{% endblock %}
+            
+        </main>
+        
+    </div>
+
+</body>
+</html>

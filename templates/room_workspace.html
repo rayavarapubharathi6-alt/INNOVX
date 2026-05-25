@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Room Workspace - {{ room['name'] }}{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 25px;">
+    <a href="{{ url_for('collaborate') }}" style="color:var(--primary-cyan); text-decoration:none; font-weight:500; font-size: 14px;">
+        ← Back to Collaboration Rooms
+    </a>
+</div>
+
+<div class="glass-deck-card highlight" style="margin-bottom: 30px;">
+    <h1 style="font-family:var(--font-head); font-size:24px; color:#fff; margin-bottom: 5px;">👥 Workspace: {{ room['name'] }}</h1>
+    <p style="color:rgba(255,255,255,0.7); font-size:14px;">{{ room['description'] }}</p>
+</div>
+
+<div class="collab-grid-layout">
+    
+    <!-- Left Section: Interactive Kanban Board -->
+    <div class="collab-left-deck">
+        <div class="glass-deck-card" style="padding: 20px;">
+            <h2>📋 Kanban Task Board</h2>
+            <p style="font-size:11px; color:rgba(255,255,255,0.4); margin-bottom: 20px;">Click column actions to shift task coordinates across processing buffers.</p>
+            
+            <div class="kanban-board-wrapper">
+                
+                <!-- Todo Column -->
+                <div class="kanban-column-deck">
+                    <div class="kanban-column-header todo">
+                        <span>Todo</span>
+                        <span>{{ todo|length }}</span>
+                    </div>
+                    {% for task in todo %}
+                    <div class="kanban-task-card">
+                        <div class="task-card-title">{{ task['title'] }}</div>
+                        <div class="task-card-assigned">👤 {{ task['assigned_to'] }}</div>
+                        <div class="task-actions-row">
+                            <a href="{{ url_for('update_task_status', room_id=room['id'], task_id=task['id'], new_status='in_progress') }}" class="task-action-btn" title="Move to In Progress">▸ Start</a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- In Progress Column -->
+                <div class="kanban-column-deck">
+                    <div class="kanban-column-header in-progress">
+                        <span>In Progress</span>
+                        <span>{{ in_progress|length }}</span>
+                    </div>
+                    {% for task in in_progress %}
+                    <div class="kanban-task-card">
+                        <div class="task-card-title">{{ task['title'] }}</div>
+                        <div class="task-card-assigned">👤 {{ task['assigned_to'] }}</div>
+                        <div class="task-actions-row">
+                            <a href="{{ url_for('update_task_status', room_id=room['id'], task_id=task['id'], new_status='todo') }}" class="task-action-btn" title="Move to Todo">◂ Back</a>
+                            <a href="{{ url_for('update_task_status', room_id=room['id'], task_id=task['id'], new_status='done') }}" class="task-action-btn" title="Move to Done">✓ Done</a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Done Column -->
+                <div class="kanban-column-deck">
+                    <div class="kanban-column-header done">
+                        <span>Done</span>
+                        <span>{{ done|length }}</span>
+                    </div>
+                    {% for task in done %}
+                    <div class="kanban-task-card" style="border-left: 2px solid var(--status-stable);">
+                        <div class="task-card-title" style="text-decoration: line-through; color: rgba(255,255,255,0.4);">{{ task['title'] }}</div>
+                        <div class="task-card-assigned">👤 {{ task['assigned_to'] }}</div>
+                        <div class="task-actions-row">
+                            <a href="{{ url_for('update_task_status', room_id=room['id'], task_id=task['id'], new_status='in_progress') }}" class="task-action-btn" title="Move back to In Progress">◂ Reopen</a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+            </div>
+            
+            <!-- Create new Kanban task form -->
+            <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.04);">
+                <form method="POST" action="{{ url_for('collab_room_workspace', room_id=room['id']) }}" style="display:flex; gap:10px; align-items:flex-end;">
+                    <input type="hidden" name="action" value="add_task">
+                    
+                    <div class="cyber-input-group" style="flex:2; margin-bottom: 0;">
+                        <label for="title" style="font-size:10px;">NEW KANBAN TASK TITLE</label>
+                        <input type="text" id="title" name="title" class="cyber-input" placeholder="e.g., Mount coils to capsule plate" required style="padding: 9px 12px; font-size:13px;">
+                    </div>
+                    
+                    <div class="cyber-input-group" style="flex:1; margin-bottom: 0;">
+                        <label for="assigned_to" style="font-size:10px;">ASSIGNEE NAME</label>
+                        <input type="text" id="assigned_to" name="assigned_to" class="cyber-input" placeholder="e.g., Bob Stark" style="padding: 9px 12px; font-size:13px;">
+                    </div>
+                    
+                    <button type="submit" class="btn-cyber btn-cyber-primary" style="padding: 10px 18px; font-size: 13px;">
+                        + Queue
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Right Section: Live Group chat feed -->
+    <div class="collab-right-deck">
+        <div class="glass-deck-card" style="padding: 20px; height: 100%; display:flex; flex-direction:column;">
+            <h2>💬 Workspace Reactor Chat</h2>
+            <p style="font-size:11px; color:rgba(255,255,255,0.4); margin-bottom: 15px;">Real-time communications synchronized securely with database logs.</p>
+            
+            <div class="collab-chat-feed-box" style="flex:1; min-height: 380px;">
+                <div class="chat-messages-scroller">
+                    {% for chat in chat_logs %}
+                    <div class="chat-message-bubble {% if chat['user_id'] == session['user_id'] %}me{% endif %}">
+                        <div class="chat-bubble-author">{{ chat['author_name'] }}</div>
+                        <div class="chat-bubble-text">{{ chat['message'] }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <!-- Chat input form -->
+                <form method="POST" action="{{ url_for('collab_room_workspace', room_id=room['id']) }}" class="chat-input-bar-form">
+                    <input type="hidden" name="action" value="post_chat">
+                    <input type="text" name="message" class="chat-input-field" placeholder="Transmit telemetry updates..." required>
+                    <button type="submit" class="btn-cyber btn-cyber-primary" style="padding: 8px 16px; font-size:12px;">
+                        Send
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+</div>
+{% endblock %}

@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block title %}Startup Ideas Board{% endblock %}
+
+{% block content %}
+<div class="page-title-sec">
+    <div>
+        <h1>Space-Tech Startup Ideas Board</h1>
+        <p>Browse futuristic concepts or compile dynamic venture plans with the AI Business Architect.</p>
+    </div>
+</div>
+
+<div class="ideas-board-flex">
+    
+    <!-- Left Column: Ideas catalog & Submit ideas -->
+    <div class="ideas-left-col">
+        
+        <!-- Share dynamic ideas form -->
+        <div class="glass-deck-card">
+            <h2>💡 Share New Innovation Concept</h2>
+            <form method="POST" action="{{ url_for('ideas') }}">
+                <input type="hidden" name="action" value="submit_idea">
+                
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px;">
+                    <div class="cyber-input-group">
+                        <label for="title">INNOVATION TITLE / CONCEPT NAME</label>
+                        <input type="text" id="title" name="title" class="cyber-input" placeholder="e.g., Cryogenic Levitation Rail Pod" required>
+                    </div>
+                    
+                    <div class="cyber-input-group">
+                        <label for="category">TECHNOLOGY DOMAIN</label>
+                        <select id="category" name="category" class="cyber-select">
+                            <option value="Magnetic Levitation">Magnetic Levitation</option>
+                            <option value="Space Mobility">Space Mobility</option>
+                            <option value="Aerospace Innovation">Aerospace Innovation</option>
+                            <option value="Warp Propulsion">Warp Propulsion</option>
+                            <option value="Superconductors">Superconductors</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="cyber-input-group" style="margin-bottom: 25px;">
+                    <label for="description">TECHNICAL ABSTRACT / MARKET FIT DESCRIPTION</label>
+                    <textarea id="description" name="description" class="cyber-textarea" placeholder="Explain the magnetic dynamics, coolant configurations, orbital applications, or zero-gravity benefits..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn-cyber btn-cyber-primary" style="width: 100%;">
+                    📡 TRANSMIT CONCEPT TO THE NEXUS
+                </button>
+            </form>
+        </div>
+        
+        <!-- Shared Concepts list -->
+        <div class="glass-deck-card">
+            <h2>🚀 Shared Ecosystem Pitch Decks</h2>
+            <div class="ideas-catalog-grid" style="margin-top: 20px;">
+                {% for idea in ideas %}
+                <div class="glass-deck-card idea-item-card" style="padding: 20px; background: rgba(255,255,255,0.01); border-color: rgba(255,255,255,0.03);">
+                    <div class="idea-header-flex">
+                        <div>
+                            <span class="idea-category">{{ idea['category'] }}</span>
+                            <h3 style="font-family:var(--font-head); font-size:17px; color:#fff; margin-top:5px;">{{ idea['title'] }}</h3>
+                        </div>
+                        <div class="upvote-container">
+                            <span style="font-size:14px; font-weight:600; color:var(--primary-cyan);">▲ {{ idea['upvotes'] }}</span>
+                            <a href="{{ url_for('upvote_idea', idea_id=idea['id']) }}" class="upvote-btn">Vote</a>
+                        </div>
+                    </div>
+                    <p style="font-size:13px; color:rgba(255,255,255,0.7); line-height:1.5;">{{ idea['description'] }}</p>
+                    <div class="idea-meta-credits">
+                        📍 Conceptualized by: <strong>{{ idea['author_name'] }}</strong> | Synchronized: {{ idea['created_at'].split(' ')[0] }}
+                    </div>
+                </div>
+                {% else %}
+                <p style="font-size:13px; color:rgba(255,255,255,0.4); text-align:center;">No custom concepts synchronized. Be the first to transmit!</p>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Right Column: AI Startup Pitch Architect -->
+    <div class="ideas-right-col">
+        
+        <!-- Generator Form inputs -->
+        <div class="glass-deck-card highlight">
+            <h2>🧠 AI Startup Business Architect</h2>
+            <p style="font-size:12px; color:rgba(255,255,255,0.4); margin-bottom: 20px;">Provide design tokens, and the server-side AI compiler will construct a detailed space-tech business structure.</p>
+            
+            <form method="POST" action="{{ url_for('ideas') }}">
+                <input type="hidden" name="action" value="generate_ai_idea">
+                
+                <div class="cyber-input-group">
+                    <label for="tech_core">TECHNOLOGY ENGINE CORE</label>
+                    <select id="tech_core" name="tech_core" class="cyber-select">
+                        <option value="Magnetic Levitation">Magnetic Levitation (Zero-Friction)</option>
+                        <option value="Electrostatic Shielding">Electrostatic Shielding (Plasma)</option>
+                        <option value="Diamagnetic Materials">Diamagnetic Materials (Passive)</option>
+                        <option value="Warp Propulsion">Warp Propulsion (Alcubierre)</option>
+                        <option value="Superconductors">Superconductors (Quantum Flux)</option>
+                    </select>
+                </div>
+                
+                <div class="cyber-input-group">
+                    <label for="target_market">TARGET APPLICATION VERTICAL</label>
+                    <select id="target_market" name="target_market" class="cyber-select">
+                        <option value="Urban Transit">Urban Transit (Hyperloops)</option>
+                        <option value="Space Debris Removal">Space Debris Removal (Orbital)</option>
+                        <option value="Cargo Sorting">Cargo Sorting (Autonomous)</option>
+                        <option value="Deep Space Exploration">Deep Space Exploration</option>
+                        <option value="Commercial Aerospace">Commercial Aerospace (High-Altitude)</option>
+                    </select>
+                </div>
+                
+                <div class="cyber-input-group" style="margin-bottom: 25px;">
+                    <label for="additional_notes">CUSTOM DESCRIPTOR METRICS (OPTIONAL)</label>
+                    <input type="text" id="additional_notes" name="additional_notes" class="cyber-input" placeholder="e.g., target speed 800km/h, nitrogen cooled">
+                </div>
+                
+                <button type="submit" class="btn-cyber btn-cyber-primary" style="width: 100%;">
+                    🔮 SYNTHESIZE VENTURE PITCH
+                </button>
+            </form>
+        </div>
+        
+        <!-- AI Synthesized Output panel -->
+        {% if ai_idea %}
+        <div class="glass-deck-card ai-synthesized-panel">
+            <h2 style="color:var(--primary-cyan); font-family:var(--font-head); font-size:18px;">👽 Synthesized Aerospace Venture</h2>
+            <p style="font-size:11px; color:rgba(255,255,255,0.4); margin-bottom: 20px;">Telemetry compilation successful. Concept cataloged.</p>
+            
+            <div class="pitch-block-section">
+                <div class="pitch-label">VENTURE IDENTITY</div>
+                <div class="pitch-content" style="font-size: 20px; font-weight:700; color:#fff; font-family:var(--font-head);">🌌 {{ ai_idea['name'] }}</div>
+            </div>
+            
+            <div class="pitch-block-section">
+                <div class="pitch-label">CORE MISSION VISION</div>
+                <div class="pitch-content" style="font-style:italic;">"{{ ai_idea['vision'] }}"</div>
+            </div>
+            
+            <div class="pitch-block-section">
+                <div class="pitch-label">TECHNICAL PROPULSION ARCHITECTURE</div>
+                <div class="pitch-content">{{ ai_idea['architecture'] }}</div>
+            </div>
+            
+            <div class="pitch-block-section">
+                <div class="pitch-label">MARKET ADHERENCE & FINANCIAL POTENTIAL</div>
+                <div class="pitch-content">{{ ai_idea['market_fit'] }}</div>
+            </div>
+            
+            <div class="pitch-block-section">
+                <div class="pitch-label">CRITICAL ENGINEERING MILESTONES</div>
+                <div class="pitch-content">
+                    {% for ms in ai_idea['milestones'] %}
+                        <div style="margin-bottom: 5px;">{{ ms }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            {% if ai_idea['notes'] %}
+            <div class="pitch-block-section">
+                <div class="pitch-label">USER ANNOTATION CONCEPTS</div>
+                <div class="pitch-content" style="color:var(--primary-purple);">"{{ ai_idea['notes'] }}"</div>
+            </div>
+            {% endif %}
+            
+        </div>
+        {% endif %}
+
+    </div>
+    
+</div>
+{% endblock %}

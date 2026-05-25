@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Simulation Lab{% endblock %}
+
+{% block content %}
+<div class="page-title-sec">
+    <div>
+        <h1>Anti-Gravity Physics Simulation Laboratory</h1>
+        <p>Calibrate electromagnetic shielding, adjust payload mass, and trace real-time chamber stabilization lines.</p>
+    </div>
+</div>
+
+<div class="simulation-deck-columns">
+    
+    <!-- Left Section: Visualizer Chamber & SVG Graph -->
+    <div class="sim-left-column">
+        
+        <!-- Live Neon Chamber Visualizer -->
+        <div class="glass-deck-card">
+            <h2>🛸 Electrostatic Coil Levitation Chamber</h2>
+            <p style="font-size:11px; color:rgba(255,255,255,0.4); margin-bottom: 20px;">Reactor core active. Hover and equilibrium coordinates calculated by server-side physics engines.</p>
+            
+            <div class="physics-visualizer-cylinder">
+                <div class="chamber-glow-beam"></div>
+                <div class="chamber-magnetic-field-lines"></div>
+                
+                <!-- Dynamic Floating Capsule Core (Reacts directly to Python calculations via inline translate) -->
+                <div class="levitating-capsule-core" style="transform: translateY({{ capsule_offset }}px);">
+                    <div class="capsule-energy-stream"></div>
+                </div>
+                
+                <div class="magnetic-coils-emitter"></div>
+            </div>
+        </div>
+        
+        <!-- Dynamic Python Generated SVG Graph -->
+        <div class="glass-deck-card">
+            <h2>📈 Chamber Stabilization Telemetry</h2>
+            <p style="font-size:11px; color:rgba(255,255,255,0.4); margin-bottom: 20px;">Oscilloscope graph showing capsule altitude stabilization path (t = 0s to 10s) inside the magnetic stabilizer loop.</p>
+            
+            <div class="chamber-graph-container">
+                {{ svg_graph | safe }}
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Right Section: Diagnostics and Slider Controls -->
+    <div class="sim-right-column">
+        
+        <!-- Diagnostic Status Callout -->
+        <div class="glass-deck-card highlight">
+            <h2>🛡️ Stabilizer Diagnostics</h2>
+            <p style="font-size:12px; color:rgba(255,255,255,0.4); margin-bottom: 20px;">Current reactor safety levels and flux pinning alignment indicators.</p>
+            
+            <!-- Dynamic styling state -->
+            <div class="status-callout-node {{ status_class }}">
+                {{ status }}
+            </div>
+            
+            <div style="background: rgba(0,0,0,0.15); padding:15px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.03); font-size:12.5px; line-height:1.5; color:rgba(255,255,255,0.8);">
+                <div style="font-weight:600; color:var(--primary-cyan); margin-bottom:5px;">🔬 DIAGNOSTIC REPORT</div>
+                {% if status_class == 'stable' %}
+                    Equilibrium stabilized. Damping threshold limits oscillation amplitudes. Structure safe for student payloads.
+                {% elif status_class == 'optimal' %}
+                    Optimal flux pinning active! The superconductor exhibits perfect diamagnetic lock. Capsule locked at coordinate height.
+                {% elif status_class == 'unstable' %}
+                    Resonant feedback loops active. Low shielding creates extreme oscillation amplitudes. Risk of capsule structural stress.
+                {% else %}
+                    CRITICAL WARNING: Magnetic restoring force insufficient to offset gravity load. Capsule collided with electromagnetic emitters.
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Interactive Form Sliders -->
+        <div class="glass-deck-card">
+            <h2>⚡ Calibrate Reactor Coils</h2>
+            <p style="font-size:12px; color:rgba(255,255,255,0.4); margin-bottom: 25px;">Fine-tune coordinates to establish stable diamagnetic flux pinning.</p>
+            
+            <form method="GET" action="{{ url_for('simulation') }}" class="slider-container-card">
+                
+                <!-- Mass Slider -->
+                <div class="slider-field-row">
+                    <div class="slider-label-sec">
+                        <span>Capsule Mass</span>
+                        <span>{{ mass }} kg</span>
+                    </div>
+                    <input type="range" name="mass" min="0.5" max="15.0" step="0.1" value="{{ mass }}" class="cyber-slider" oninput="this.previousElementSibling.lastElementChild.innerText = this.value + ' kg';">
+                </div>
+                
+                <!-- Intensity Slider -->
+                <div class="slider-field-row">
+                    <div class="slider-label-sec">
+                        <span>Magnetic Field Intensity</span>
+                        <span>{{ intensity }} Tesla</span>
+                    </div>
+                    <input type="range" name="intensity" min="1.0" max="15.0" step="0.1" value="{{ intensity }}" class="cyber-slider" oninput="this.previousElementSibling.lastElementChild.innerText = this.value + ' Tesla';">
+                </div>
+                
+                <!-- Shielding Slider -->
+                <div class="slider-field-row">
+                    <div class="slider-label-sec">
+                        <span>Electromagnetic Shielding</span>
+                        <span>{{ shielding }} Coeff</span>
+                    </div>
+                    <input type="range" name="shielding" min="0.1" max="1.0" step="0.05" value="{{ shielding }}" class="cyber-slider" oninput="this.previousElementSibling.lastElementChild.innerText = this.value + ' Coeff';">
+                </div>
+                
+                <!-- Frequency Slider -->
+                <div class="slider-field-row">
+                    <div class="slider-label-sec">
+                        <span>Stabilizer Loop Frequency</span>
+                        <span>{{ frequency }} Hz</span>
+                    </div>
+                    <input type="range" name="frequency" min="0.5" max="5.0" step="0.1" value="{{ frequency }}" class="cyber-slider" oninput="this.previousElementSibling.lastElementChild.innerText = this.value + ' Hz';">
+                </div>
+                
+                <button type="submit" class="btn-cyber btn-cyber-primary" style="width: 100%; margin-top: 15px; padding: 14px;">
+                    ⚡ ENGAGE STABILIZING COILS
+                </button>
+                
+            </form>
+        </div>
+
+    </div>
+    
+</div>
+{% endblock %}

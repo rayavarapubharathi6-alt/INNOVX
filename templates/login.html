@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In{% endblock %}
+
+{% block content %}
+<div style="max-width: 450px; margin: 40px auto;">
+    
+    <div class="glass-deck-card highlight" style="text-align: center;">
+        <div style="font-size: 40px; margin-bottom: 15px;">🔑</div>
+        <h1 style="font-family: var(--font-head); font-size: 24px; color:#fff; margin-bottom: 5px;">Access Command Deck</h1>
+        <p style="color: rgba(255,255,255,0.4); font-size:13px; margin-bottom: 30px;">Input your credentials to synchronize with the Anti-Gravity Nexus.</p>
+        
+        <form method="POST" action="{{ url_for('login') }}">
+            
+            <div class="cyber-input-group">
+                <label for="email">AUTHORIZED USER EMAIL</label>
+                <input type="email" id="email" name="email" class="cyber-input" placeholder="e.g., student@nexus.edu" required>
+            </div>
+            
+            <div class="cyber-input-group" style="margin-bottom: 30px;">
+                <label for="password">SECURITY COMPARTMENT PASSWORD</label>
+                <input type="password" id="password" name="password" class="cyber-input" placeholder="••••••••••••" required>
+            </div>
+            
+            <button type="submit" class="btn-cyber btn-cyber-primary" style="width: 100%; margin-bottom: 20px;">
+                🪐 SYNCHRONIZE CORE
+            </button>
+            
+        </form>
+        
+        <div style="margin-top: 15px; font-size: 13px; color: rgba(255,255,255,0.5);">
+            Not registered on this frequency? 
+            <a href="{{ url_for('register') }}" style="color: var(--primary-cyan); text-decoration: none; font-weight: 500;">
+                Join the Nexus
+            </a>
+        </div>
+        
+    </div>
+    
+</div>
+{% endblock %}
